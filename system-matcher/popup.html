@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistemim Kaldırır mı?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Sistemim kaldırır mı?</h1>
+    <p>Gereksinim metnini seç, sağ tıkla. Sonuç anında gelir.</p>
+  </header>
+
+  <section id="result" class="result" aria-live="polite" hidden></section>
+
+  <section class="block">
+    <h2>Donanımım</h2>
+    <label for="cpu">İşlemci</label>
+    <input id="cpu" type="text" autocomplete="off" spellcheck="false" placeholder="Örn: Ryzen 3 3250U, i5-10400">
+
+    <label for="gpu">Ekran kartı</label>
+    <input id="gpu" type="text" autocomplete="off" spellcheck="false" placeholder="Örn: GTX 1650, RX 580, Vega 3">
+    <p class="hint">Ekran kartı yazmazsan işlemciden entegre grafik tahmin edilir.</p>
+
+    <label for="ram">RAM miktarı</label>
+    <select id="ram"></select>
+
+    <div class="row">
+      <button id="save" class="btn primary" type="button">Profili kaydet</button>
+      <span id="saveStatus" class="status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Manuel gereksinim analizi</h2>
+    <label for="reqText">Gereksinim metnini yapıştır</label>
+    <textarea id="reqText" rows="6" placeholder="Minimum: ... Memory: 8 GB RAM, Graphics: GTX 1050 Ti ... Recommended: ..."></textarea>
+    <div class="row">
+      <button id="analyze" class="btn primary" type="button">Analiz et</button>
+      <button id="clear" class="btn ghost" type="button">Temizle</button>
+      <span id="analyzeStatus" class="status" role="status"></span>
+    </div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
